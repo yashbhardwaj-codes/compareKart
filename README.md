@@ -1,3 +1,4 @@
+# compareKart
 # CompareKart 🛒
 
 CompareKart is a Flask-based Price Comparison Web Application that allows users to compare products from multiple stores, manage wishlists, and explore product pricing through a secure role-based system.
