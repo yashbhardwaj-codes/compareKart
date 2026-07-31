@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="auth-container">
+        <div class="auth-card border-top border-4 border-danger">
+            <h3 class="text-center mb-4">
+                <i class="bi bi-shield-lock-fill text-danger me-2"></i>CompareKart Admin Portal
+            </h3>
+            <p class="text-center text-muted small mb-4">
+                Authorized Administrator access only. Access is monitored.
+            </p>
+            
+            <form method="POST" action="">
+                {{ form.hidden_tag() }}
+                
+                <div class="mb-3">
+                    {{ form.username_or_email.label(class="form-label fw-medium") }}
+                    {% if form.username_or_email.errors %}
+                        {{ form.username_or_email(class="form-control is-invalid", placeholder="Admin username or email") }}
+                        {% for error in form.username_or_email.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    {% else %}
+                        {{ form.username_or_email(class="form-control", placeholder="Admin username or email") }}
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.password.label(class="form-label fw-medium") }}
+                    {% if form.password.errors %}
+                        {{ form.password(class="form-control is-invalid", placeholder="Admin password") }}
+                        {% for error in form.password.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    {% else %}
+                        {{ form.password(class="form-control", placeholder="Admin password") }}
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3 form-check">
+                    {{ form.remember(class="form-check-input") }}
+                    {{ form.remember.label(class="form-check-label text-muted") }}
+                </div>
+                
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-danger py-2 btn-lg">
+                        <i class="bi bi-shield-lock me-1"></i>Secure Admin Login
+                    </button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-4 border-top pt-3">
+                <a href="{{ url_for('auth.login') }}" class="text-muted text-decoration-none small">
+                    <i class="bi bi-person-fill me-1"></i>Looking for the User Portal? Click here
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

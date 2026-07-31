@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Welcome Banner -->
+<div class="header-banner">
+    <div class="container text-center text-lg-start">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-2">Admin Dashboard Panel</h1>
+                <p class="lead mb-0">Monitor platform metrics, manage user roles, and control global comparison catalog settings.</p>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end mt-4 mt-lg-0">
+                <a href="{{ url_for('products.add') }}" class="btn btn-light btn-lg me-2 text-primary fw-semibold shadow-sm">
+                    <i class="bi bi-plus-circle me-1"></i>Add Product
+                </a>
+                <a href="{{ url_for('products.list_products') }}" class="btn btn-outline-light btn-lg shadow-sm">
+                    <i class="bi bi-list-ul me-1"></i>Browse Catalog
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Stats Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="stat-card card">
+                <div class="stat-icon users">
+                    <i class="bi bi-people"></i>
+                </div>
+                <h3 class="fw-bold mb-1">{{ total_users }}</h3>
+                <span class="text-muted fw-medium">Total Registered Users</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card card">
+                <div class="stat-icon products">
+                    <i class="bi bi-box"></i>
+                </div>
+                <h3 class="fw-bold mb-1">{{ total_products }}</h3>
+                <span class="text-muted fw-medium">Total Products</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card card">
+                <div class="stat-icon categories">
+                    <i class="bi bi-tags"></i>
+                </div>
+                <h3 class="fw-bold mb-1">{{ total_categories }}</h3>
+                <span class="text-muted fw-medium">Unique Categories</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card card">
+                <div class="stat-icon stores">
+                    <i class="bi bi-shop"></i>
+                </div>
+                <h3 class="fw-bold mb-1">{{ total_stores }}</h3>
+                <span class="text-muted fw-medium">Monitored Stores</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management Panels -->
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-header bg-white py-3 border-bottom-0">
+                    <h5 class="fw-bold text-dark mb-0"><i class="bi bi-shield-lock-fill text-danger me-2"></i>RBAC Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">You are currently logged in as a platform **Administrator**. Admin access allows you to run product data creation, modification, database seeds, and live scraping updates.</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0 bg-transparent">
+                            <span class="text-muted">Default Register Role</span>
+                            <span class="badge bg-secondary">user</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0 bg-transparent">
+                            <span class="text-muted">Route Authorizations</span>
+                            <span class="badge bg-success">Active (@admin_required)</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0 bg-transparent">
+                            <span class="text-muted">Access Level</span>
+                            <span class="badge bg-danger">Full Control</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-header bg-white py-3 border-bottom-0">
+                    <h5 class="fw-bold text-dark mb-0"><i class="bi bi-gear-wide-connected text-primary me-2"></i>Catalog Control Actions</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Perform quick tasks to populate, manage, or scrape catalog data across tracking sites.</p>
+                    <div class="d-grid gap-3 mt-4">
+                        <a href="{{ url_for('products.add') }}" class="btn btn-primary text-white">
+                            <i class="bi bi-plus-circle-fill me-2"></i>Create New Catalog Entry
+                        </a>
+                        <a href="{{ url_for('products.list_products') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-pencil-square me-2"></i>Manage Catalog Products
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

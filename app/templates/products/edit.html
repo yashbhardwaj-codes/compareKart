@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}" class="text-decoration-none">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('products.list_products') }}" class="text-decoration-none">Products</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('products.compare', product_id=product.id) }}" class="text-decoration-none">{{ product.name }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Edit</li>
+        </ol>
+    </nav>
+
+    <div class="row mt-4">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3 ps-4 border-bottom d-flex justify-content-between align-items-center">
+                    <h4 class="fw-bold mb-0 text-dark"><i class="bi bi-pencil-square text-primary me-2"></i>Edit Product Info</h4>
+                    <form action="{{ url_for('products.delete', product_id=product.id) }}" method="POST" class="delete-confirm-form" data-product-name="{{ product.name }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash3 me-1"></i>Delete Product
+                        </button>
+                    </form>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Core Details -->
+                        <h5 class="fw-bold mb-3 text-secondary border-bottom pb-2">Product Details</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.name.label(class="form-label fw-medium") }}
+                                {% if form.name.errors %}
+                                    {{ form.name(class="form-control is-invalid", placeholder="Product Name") }}
+                                    {% for error in form.name.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                {% else %}
+                                    {{ form.name(class="form-control", placeholder="Product Name") }}
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.category.label(class="form-label fw-medium") }}
+                                {% if form.category.errors %}
+                                    {{ form.category(class="form-control is-invalid", placeholder="Category") }}
+                                    {% for error in form.category.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                {% else %}
+                                    {{ form.category(class="form-control", placeholder="Category") }}
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.image_url.label(class="form-label fw-medium") }}
+                            {% if form.image_url.errors %}
+                                {{ form.image_url(class="form-control is-invalid", placeholder="Image URL") }}
+                                {% for error in form.image_url.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            {% else %}
+                                {{ form.image_url(class="form-control", placeholder="Image URL") }}
+                            {% endif %}
+                            {% if product.image_url %}
+                                <div class="mt-2 text-muted small">
+                                    Current Image Preview: <br>
+                                    <img src="{{ product.image_url }}" alt="Preview" class="rounded mt-1" style="max-height: 80px; object-fit: contain; background: white; border: 1px solid #e2e8f0; padding: 4px;">
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form.description.label(class="form-label fw-medium") }}
+                            {% if form.description.errors %}
+                                {{ form.description(class="form-control is-invalid", rows="3", placeholder="Brief details...") }}
+                                {% for error in form.description.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            {% else %}
+                                {{ form.description(class="form-control", rows="3", placeholder="Brief details...") }}
+                            {% endif %}
+                        </div>
+
+                        <!-- Store Prices Section -->
+                        <h5 class="fw-bold mb-3 text-secondary border-bottom pb-2 mt-4">Store Prices & Product Links</h5>
+                        <p class="text-muted small">Update prices and page links for each store. Leave fields blank or clear them if the store doesn't sell this product.</p>
+                        
+                        {% if stores %}
+                            {% for store in stores %}
+                                {% set price_field = form['price_' ~ store.id] %}
+                                {% set url_field = form['url_' ~ store.id] %}
+                                <div class="card p-3 mb-3 bg-light border-0">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-3 mb-2 mb-md-0">
+                                            <span class="fw-bold text-dark d-flex align-items-center">
+                                                <i class="bi bi-shop me-2 text-primary"></i>{{ store.name }}
+                                            </span>
+                                        </div>
+                                        <div class="col-md-3 mb-2 mb-md-0">
+                                            {% if price_field.errors %}
+                                                {{ price_field(class="form-control is-invalid", placeholder="Price ($)") }}
+                                                {% for error in price_field.errors %}
+                                                    <div class="invalid-feedback">{{ error }}</div>
+                                                {% endfor %}
+                                            {% else %}
+                                                {{ price_field(class="form-control", placeholder="Price ($)") }}
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-6">
+                                            {% if url_field.errors %}
+                                                {{ url_field(class="form-control is-invalid", placeholder="Store Product Link / URL") }}
+                                                {% for error in url_field.errors %}
+                                                    <div class="invalid-feedback">{{ error }}</div>
+                                                {% endfor %}
+                                            {% else %}
+                                                {{ url_field(class="form-control", placeholder="Store Product Link / URL") }}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle-fill me-2"></i>No stores are currently configured in the database. Product will be updated without prices.
+                            </div>
+                        {% endif %}
+
+                        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <a href="{{ url_for('products.compare', product_id=product.id) }}" class="btn btn-outline-secondary">Cancel</a>
+                            {{ form.submit(class="btn btn-primary px-4") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
